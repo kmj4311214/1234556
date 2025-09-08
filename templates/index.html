@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MBTI 간단 검사</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <h1>MBTI 간단 검사</h1>
+      <form method="post" action="{{ url_for('submit') }}">
+        <div class="section">
+          <label for="name">이름 (선택)</label>
+          <input id="name" name="name" type="text" placeholder="이름을 입력하세요" />
+        </div>
+
+        {% for idx, q in enumerate(questions, start=1) %}
+        {% set prompt, dim, a_trait, b_trait = q %}
+        <div class="question">
+          <div class="q-title">Q{{ "%02d" % idx }}. {{ prompt }}</div>
+          <label class="option">
+            <input type="radio" name="q{{ idx }}" value="{{ a_trait }}" required>
+            <span>A) {{ choice_desc[a_trait] }}</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q{{ idx }}" value="{{ b_trait }}" required>
+            <span>B) {{ choice_desc[b_trait] }}</span>
+          </label>
+        </div>
+        {% endfor %}
+
+        <div class="actions">
+          <button type="submit">결과 보기</button>
+        </div>
+      </form>
+    </div>
+  </body>
+  </html>
+
+

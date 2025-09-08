@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MBTI 결과</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <h1>검사 결과</h1>
+      <div class="card">
+        <p><strong>이름</strong>: {{ name }}</p>
+        <p><strong>유형</strong>: <span class="badge">{{ mbti }}</span></p>
+        <p><strong>설명</strong>: {{ description }}</p>
+      </div>
+
+      <div class="scores">
+        <h2>점수 요약</h2>
+        <div class="grid">
+          <div>E: {{ traits_count['E'] }}</div>
+          <div>I: {{ traits_count['I'] }}</div>
+          <div>S: {{ traits_count['S'] }}</div>
+          <div>N: {{ traits_count['N'] }}</div>
+          <div>T: {{ traits_count['T'] }}</div>
+          <div>F: {{ traits_count['F'] }}</div>
+          <div>J: {{ traits_count['J'] }}</div>
+          <div>P: {{ traits_count['P'] }}</div>
+        </div>
+      </div>
+
+      <form method="post" action="{{ url_for('download') }}" class="download">
+        <input type="hidden" name="name" value="{{ name }}">
+        <input type="hidden" name="mbti" value="{{ mbti }}">
+        {% for trait in ['E','I','S','N','T','F','J','P'] %}
+          <input type="hidden" name="count_{{ trait }}" value="{{ traits_count[trait] }}">
+        {% endfor %}
+        <button type="submit">결과 다운로드 (.txt)</button>
+      </form>
+
+      <div class="actions">
+        <a class="link" href="{{ url_for('index') }}">다시 검사하기</a>
+      </div>
+    </div>
+  </body>
+  </html>
+
+
